@@ -371,29 +371,6 @@ void* splay_kth(SplayTree* tree,int k){
     }
     return NULL;
 }
-//获取数据的排名（1-based）
-int splay_rank(SplayTree* tree,void* key){
-    if(!tree||!key||!tree->root){
-        return 0;
-    }
-    //查找节点并伸展到根
-    SplayNode* node=splay_find_node(tree,key);
-    if(!node){
-        return 0;
-    }
-    splay_splay(tree,node);
-    //计算排名
-    int left_size=node->left?node->left->size:0;
-    if(tree->compare(node->data,key)==0){
-        return left_size+1;
-    }
-    else if(tree->compare(node->data,key)<0){
-        return left_size+node->cnt+1;
-    }
-    else{
-        return left_size+1;
-    }
-}
 void dfs(SplayNode* now,PrintFunc print){
     if(now->left){
         dfs(now->left,print);

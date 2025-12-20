@@ -35,8 +35,6 @@ void* splay_find(SplayTree* tree, void* key);
 /*查询操作*/
 //查询第K大，返回一个指针
 void* splay_kth(SplayTree* tree, int k);
-//查询排名，返回一个排名
-int splay_rank(SplayTree* tree, void* key);
 
 void dfs(SplayNode* now,PrintFunc print);
 
