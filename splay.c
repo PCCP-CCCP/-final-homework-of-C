@@ -17,10 +17,6 @@ struct SplayTree{
     FreeDataFunc free_data;       //数据释放函数
     PrintFunc print;              //打印数据
     int node_count;               //节点总数（不重复）
-    SplayNode* min_sentinel;      //最小哨兵
-    SplayNode* max_sentinel;      //最大哨兵
-    void* min_value;              //最小哨兵值
-    void* max_value;              //最大哨兵值
 };
 static void splay_clear_helper(SplayNode* node, FreeDataFunc free_func);
 void splay_clear(SplayTree* tree);
@@ -227,10 +223,6 @@ SplayTree* splay_create(CompareFunc compare_func,FreeDataFunc free_func,PrintFun
     tree->print=print_func;
     tree->root=NULL;
     tree->node_count=0;
-    tree->min_sentinel=NULL;
-    tree->max_sentinel=NULL;
-    tree->min_value=NULL;
-    tree->max_value=NULL;
     return tree;
 }
 //销毁Splay树
@@ -239,13 +231,6 @@ void splay_destroy(SplayTree* tree){
         return;
     }
     splay_clear(tree);
-    //释放哨兵节点（如果存在）
-    if(tree->min_sentinel){
-        splay_node_free(tree->min_sentinel,tree->free_data);
-    }
-    if(tree->max_sentinel){
-        splay_node_free(tree->max_sentinel,tree->free_data);
-    }
     free(tree);
 }
 //插入数据

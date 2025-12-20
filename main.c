@@ -38,19 +38,22 @@ void menu();
 bool esc(){//only can be directly used in leaf function
     printf("按下ESC键以返回，或按其他键继续...\n");
     char ch;
-    
-    // 清空输入缓冲区
-    while(_kbhit()) _getch();
-    
-    ch = _getch();  // 等待按键
-    if(ch == 27){  // ESC键
-        // 清空可能存在的其他按键
-        while(_kbhit()) _getch();
+    //清空输入缓冲区
+    while(_kbhit()){
+        _getch();
+    }
+    ch=_getch();  //等待按键
+    if(ch==27){  //ESC键
+        //清空可能存在的其他按键
+        while(_kbhit()){
+            _getch();
+        }
         return true;
     }
-    
-    // 清空输入缓冲区
-    while(_kbhit()) _getch();
+    //清空输入缓冲区
+    while(_kbhit()){
+        _getch();
+    }
     return false;
 }
 void about_system(){//leaf function
